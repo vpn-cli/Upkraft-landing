@@ -17,7 +17,6 @@ import {
   Search,
   MessageCircle,
   Bell,
-  Grid,
   User,
   BookOpen as CourseIcon,
   Award,
@@ -28,8 +27,6 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Badge } from '@/components/ui/badge';
-import { Progress } from '@/components/ui/progress';
 
 const Dashboard = () => {
   const sidebarRef = useRef<HTMLDivElement>(null);
@@ -54,11 +51,14 @@ const Dashboard = () => {
     );
 
     // Animate content cards
-    tl.fromTo(contentRef.current?.querySelectorAll('.animate-card'),
-      { y: 50, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.6, stagger: 0.1, ease: "power2.out" },
-      "-=0.2"
-    );
+    const animateCards = contentRef.current?.querySelectorAll('.animate-card');
+    if (animateCards) {
+      tl.fromTo(animateCards,
+        { y: 50, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.6, stagger: 0.1, ease: "power2.out" },
+        "-=0.2"
+      );
+    }
 
     // Animate progress bars
     gsap.to('.progress-animate', {
@@ -243,8 +243,8 @@ const Dashboard = () => {
               </CardHeader>
               <CardContent>
                 <div className="space-y-3">
-                  {upcomingLessons.map((lesson, index) => (
-                    <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                                        {upcomingLessons.map((lesson, index) => (
+                     <div key={`lesson-${index}`} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
                       <div className="flex items-center space-x-4">
                         <div className="text-center">
                           <p className="text-sm font-medium">{lesson.date}</p>
